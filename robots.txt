@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://psy-glushenko.ru/sitemap.xml
