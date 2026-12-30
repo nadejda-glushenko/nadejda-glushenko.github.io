@@ -1350,13 +1350,13 @@ $$('dialog').forEach(dialog=>{
  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeTop()});
 });
 
-function contact(context=''){
+function contact(context='',plainTelegram=false){
  const url=new URL(LINKS.tgPersonal);
  const messages = {
   'терапевтическая сессия': 'Здравствуйте! Хочу записаться на терапевтическую сессию.',
   'программа трансформации': 'Здравствуйте! Хочу записаться на программу трансформации «Исцеление».'
  };
- if(context&&/^\/[A-Za-z0-9_]+\/?$/.test(url.pathname)){
+ if(!plainTelegram&&context&&/^\/[A-Za-z0-9_]+\/?$/.test(url.pathname)){
   const message = messages[context] || `Здравствуйте! Меня интересует: ${context}.`.replace(/\.\./g,'.');
   url.searchParams.set('text',message);
  }
@@ -1437,7 +1437,7 @@ function jump(id){while(layers.length)closeTop();requestAnimationFrame(()=>{docu
 document.addEventListener('click',event=>{
  const el=event.target.closest('button,a');if(!el||el.disabled)return;
  if(el.matches('[data-close]'))closeTop();
- else if(el.matches('[data-contact]'))contact(el.dataset.contact);
+ else if(el.matches('[data-contact]'))contact(el.dataset.contact,el.hasAttribute('data-contact-plain'));
  else if(el.matches('[data-product]'))showProduct(el.dataset.product);
  else if(el.matches('[data-jump]'))jump(el.dataset.jump);
  else if(el.matches('[data-open]')){if(el.dataset.open==='wizard'){topic='';wizardStep(1)}openDialog(document.getElementById(el.dataset.open))}
@@ -1985,5 +1985,6 @@ document.querySelectorAll('.reviews').forEach(section => {
   }
 })();
 </script>
+<script src="./content.js"></script>
 </body>
 </html>
